@@ -320,6 +320,8 @@ export default function App() {
       <Navbar
         connected={connected}
         liveViewers={state.liveViewers || 1}
+        availableNowCount={state.summary.availableNowCount}
+        activeUnitsCount={state.summary.activeUnits}
         pricePerDay={state.settings.pricePerDay}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
