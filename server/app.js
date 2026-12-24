@@ -254,7 +254,7 @@ export function createApp({ enableSse = true } = {}) {
       const store = await getStore();
       const { pin } = req.body || {};
       if (!(await store.verifyAdminPin(pin))) {
-        return res.status(401).json({ error: 'Incorrect Admin PIN. (Default is 2026)' });
+        return res.status(401).json({ error: 'Incorrect access PIN. Please try again.' });
       }
       res.json(await store.createAdminSession());
     } catch (err) {

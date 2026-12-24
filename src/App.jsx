@@ -6,7 +6,6 @@ import {
   Radio,
   SearchX,
 } from 'lucide-react';
-import { AdminDashboard } from './components/AdminDashboard';
 import { BookingModal } from './components/BookingModal';
 import { GameCard } from './components/GameArtwork';
 import { InteractivePosterStage } from './components/InteractivePosterStage';
@@ -32,17 +31,17 @@ const DEFAULT_FALLBACK_STATE = {
   liveViewers: 1,
   settings: {
     businessName: 'PS5RENTAL.EXPRESS',
-    tagline: 'Instant PlayStation 5 Doorstep Rentals in Trichy',
-    city: 'Tiruchirappalli (Trichy)',
+    tagline: 'Next Gen Gaming. Premium Experience.',
+    city: 'Trichy & Across Tamil Nadu',
     pricePerDay: 600,
     extraControllerFee: 150,
     monitorFee: 250,
     deliveryFee: 0,
-    freeDeliveryNote: 'Free delivery across central Trichy',
+    freeDeliveryNote: 'Free delivery in Trichy · Doorstep across Tamil Nadu',
     securityDepositNote: 'Valid Govt ID (Aadhaar / DL) verified at doorstep',
     turnaroundMinutes: 0,
-    whatsappNumber: '919876543210',
-    supportPhone: '+91 98765 43210',
+    whatsappNumber: '919486452727',
+    supportPhone: '+91 94864 52727',
     operatingHours: '8:00 AM – 11:00 PM · All 7 Days',
     upiId: 'ps5rental@upi',
     upiName: 'PS5RENTAL.EXPRESS',
@@ -102,7 +101,6 @@ export default function App() {
     endMs: null,
   });
   const [trackOpen, setTrackOpen] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
   const [showFloatingWa, setShowFloatingWa] = useState(false);
 
   const showToast = useCallback((text, tone = 'info') => {
@@ -336,7 +334,6 @@ export default function App() {
         onSearchSubmit={handleSearchSubmit}
         onOpenBook={() => openBookModal('AUTO', filterStartMs, filterEndMs)}
         onOpenTrack={() => setTrackOpen(true)}
-        onOpenAdmin={() => setAdminOpen(true)}
       />
 
       {/* HERO — PULP-style Interactive 360° Drag-to-Spin Poster Stage */}
@@ -582,11 +579,11 @@ export default function App() {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#0A0A0A]">
-                All Over <span className="text-[#0B5CFF]">Trichy</span>
+                Trichy &amp; <span className="text-[#0B5CFF]">Tamil Nadu</span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
-                Express doorstep delivery and HDMI setup across Tiruchirappalli — homes, apartments,
-                hostels, and party nights.
+                Express doorstep delivery across Tiruchirappalli (25–60 min) and doorstep delivery
+                across Tamil Nadu — homes, apartments, hostels, and party nights.
               </p>
               <div className="mt-4 h-[3px] w-12 rounded-full bg-[#0B5CFF]" />
 
@@ -645,13 +642,20 @@ export default function App() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DBEAFE] bg-[#EFF4FF] px-5 py-4">
                 <div className="text-xs text-[#1E3A8A]">
-                  <strong className="text-[#0A0A0A]">Somewhere else in Trichy?</strong> We deliver
-                  across surrounding towns too.
+                  <strong className="text-[#0A0A0A]">Booking from another city in Tamil Nadu?</strong>{' '}
+                  Doorstep delivery is available statewide — call or WhatsApp{' '}
+                  <a
+                    href={`tel:${String(state.settings.supportPhone || '').replace(/\s+/g, '')}`}
+                    className="font-semibold text-[#0B5CFF] hover:underline"
+                  >
+                    {state.settings.supportPhone}
+                  </a>
+                  .
                 </div>
                 <a
                   href={buildWhatsappUrl(
                     state.settings.whatsappNumber,
-                    'Hi PS5RENTAL.EXPRESS! Can you deliver a PS5 to my area in Trichy?'
+                    'Hi PS5RENTAL.EXPRESS! Can you deliver a PS5 to my location in Tamil Nadu?'
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -674,24 +678,45 @@ export default function App() {
               PS5RENTAL<span className="text-[#0B5CFF]">.EXPRESS</span>
             </div>
             <p className="mt-1 text-xs text-[#6B7280]">
-              Tiruchirappalli · {formatINR(state.settings.pricePerDay)}/day · {state.settings.supportPhone}
+              {state.settings.city} · {formatINR(state.settings.pricePerDay)}/day · Call / WhatsApp{' '}
+              <a
+                href={`tel:${String(state.settings.supportPhone || '').replace(/\s+/g, '')}`}
+                className="font-semibold text-[#0A0A0A] hover:text-[#0B5CFF]"
+              >
+                {state.settings.supportPhone}
+              </a>
+            </p>
+            <p className="mt-1 text-[11px] text-[#9CA3AF]">
+              {state.settings.tagline}{' '}
+              <span className="mx-1.5" aria-hidden="true">·</span>
+              <a
+                href="/admin"
+                className="text-[#9CA3AF] transition-colors hover:text-[#0A0A0A]"
+              >
+                Staff Portal
+              </a>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <a
+              href={buildWhatsappUrl(
+                state.settings.whatsappNumber,
+                'Hi PS5RENTAL.EXPRESS! I want to check PS5 availability.'
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-royal inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-bold"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp {state.settings.supportPhone}
+            </a>
             <button
               type="button"
               onClick={() => setTrackOpen(true)}
               className="btn-outline rounded-lg px-4 py-2 font-bold"
             >
               Track Booking
-            </button>
-            <button
-              type="button"
-              onClick={() => setAdminOpen(true)}
-              className="btn-outline rounded-lg px-4 py-2 font-bold"
-            >
-              Owner Admin
             </button>
           </div>
         </div>
@@ -761,13 +786,6 @@ export default function App() {
         open={trackOpen}
         onClose={() => setTrackOpen(false)}
         nowMs={nowMs}
-      />
-
-      <AdminDashboard
-        open={adminOpen}
-        onClose={() => setAdminOpen(false)}
-        nowMs={nowMs}
-        onDataChanged={() => refreshState({ notifyLocalTabs: true })}
       />
     </div>
   );

@@ -13,7 +13,6 @@ export function Navbar({
   onSearchSubmit,
   onOpenBook,
   onOpenTrack,
-  onOpenAdmin,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -35,11 +34,11 @@ export function Navbar({
 
   const marqueeItems = [
     `${formatINR(pricePerDay || 600)} per day flat`,
-    'Real-time slot locking',
-    'Free delivery in central Trichy',
-    'GTA 6 · Mortal Kombat 1 · FIFA pre-loaded',
+    'Doorstep delivery across Trichy & Tamil Nadu',
+    'GTA 6 · Spider-Man 2 · RDR 2 · God of War · Mortal Kombat 1',
+    'Next gen gaming · Premium experience',
     '2 DualSense controllers included',
-    '30–60 min express dispatch',
+    'Call / WhatsApp +91 94864 52727',
   ];
 
   const navLinks = [
@@ -181,19 +180,9 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenTrack}
-              className="hidden shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F3F4F6] hover:text-[#0A0A0A] sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F3F4F6] hover:text-[#0A0A0A] sm:inline-flex"
             >
-              Track
-            </button>
-
-            <span className="hidden h-3.5 w-px bg-black/[0.1] sm:inline-block" aria-hidden="true" />
-
-            <button
-              type="button"
-              onClick={onOpenAdmin}
-              className="hidden shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium text-[#4B5563] transition-colors duration-200 hover:bg-[#F3F4F6] hover:text-[#0A0A0A] sm:inline-flex"
-            >
-              Admin
+              Track Order
             </button>
 
             {/* Primary CTA — sculpted matte obsidian pill shifting smoothly to royal cobalt */}
@@ -232,28 +221,16 @@ export function Navbar({
                 </a>
               ))}
               <div className="my-2 h-px bg-black/[0.06]" />
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenTrack();
-                  }}
-                  className="rounded-full border border-black/[0.12] px-3 py-2.5 text-xs font-semibold text-[#0A0A0A] hover:bg-[#F5F6F8]"
-                >
-                  Track Booking
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenAdmin();
-                  }}
-                  className="rounded-full border border-black/[0.12] px-3 py-2.5 text-xs font-semibold text-[#0A0A0A] hover:bg-[#F5F6F8]"
-                >
-                  Owner Admin
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenTrack();
+                }}
+                className="w-full rounded-full border border-black/[0.12] px-3 py-2.5 text-xs font-semibold text-[#0A0A0A] hover:bg-[#F5F6F8]"
+              >
+                Track Booking
+              </button>
             </div>
           </div>
         )}

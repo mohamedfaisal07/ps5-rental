@@ -7,7 +7,7 @@ const POSTER_SLIDES = [
     id: 'ps5',
     index: '01 / 04',
     title: 'SPIN IT',
-    kicker: 'PS5 DISC · TRICHY',
+    kicker: 'PS5 DISC · TRICHY & TN',
     category: 'Console Rental',
     image: '/images/ps5-cutout.png',
     isCutout: true,
