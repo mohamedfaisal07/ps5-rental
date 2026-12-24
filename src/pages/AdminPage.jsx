@@ -655,7 +655,12 @@ export default function AdminPage() {
                   </div>
                   <div className="space-y-3">
                     {data.units.map((u) => {
-                      const st = getUnitLiveStatus(u, data.slots || [], nowMs);
+                      const st = getUnitLiveStatus(
+                        u,
+                        nowMs,
+                        data.slots || [],
+                        data.settings?.turnaroundMinutes || 0
+                      );
                       return (
                         <div
                           key={u.id}
@@ -682,7 +687,7 @@ export default function AdminPage() {
                                   ? 'Available for instant dispatch'
                                   : st.state === 'maintenance'
                                   ? 'Maintenance mode'
-                                  : `Busy until ${formatCompactDateTime(st.currentSlot.endMs)}`}
+                                  : `Busy until ${formatCompactDateTime(st.freeAt || st.currentSlot?.endMs || nowMs)}`}
                               </div>
                             </div>
                           </div>
