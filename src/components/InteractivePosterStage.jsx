@@ -1,71 +1,98 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, MoveHorizontal, RotateCw } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  MoveHorizontal,
+  Phone,
+  RotateCw,
+} from 'lucide-react';
+import { LiveHeroShader } from './LiveHeroShader';
 import { formatCompactDateTime, formatCountdown, formatINR, getUnitLiveStatus } from '../lib/time';
 
-const POSTER_SLIDES = [
+const HERO_SLIDES = [
   {
     id: 'ps5',
     index: '01 / 04',
-    title: 'SPIN IT',
-    kicker: 'PS5 DISC · TRICHY & TN',
+    kicker: 'TRICHY’S #1 RATED PS5 RENTAL',
+    stageLabel: 'PS5 DISC · 4K 120HZ',
     category: 'Console Rental',
     image: '/images/ps5-cutout.png',
     isCutout: true,
-    bg: '#FFE01B',
+    isLight: true,
+    shader: ['#F7F8FC', '#DCE8FF', '#0B5CFF', '#FFE01B'],
+    fallbackBg: 'linear-gradient(125deg, #F7F8FC 0%, #E6EEFF 52%, #FFF3B0 100%)',
     ink: '#0A0A0A',
-    mutedInk: 'rgba(10,10,10,0.72)',
+    serifAccent: '#0B5CFF',
+    mutedInk: 'rgba(10,10,10,0.68)',
+    border: 'rgba(10,10,10,0.10)',
+    glassBg: 'rgba(255,255,255,0.72)',
     btnBg: '#0A0A0A',
-    btnFg: '#FFE01B',
-    stampBorder: 'rgba(10,10,10,0.72)',
-    shadowColor: 'rgba(10,10,10,0.28)',
+    btnFg: '#FFFFFF',
+    btnHoverBg: '#0B5CFF',
+    shadowColor: 'rgba(11,36,102,0.28)',
   },
   {
     id: 'gta',
     index: '02 / 04',
-    title: 'DRIVE IT',
-    kicker: 'GTA 6 PRE-LOADED',
-    category: 'Open World',
+    kicker: 'GTA 6 · PRE-LOADED & READY',
+    stageLabel: 'OPEN WORLD · NEXT GEN',
+    category: 'Flagship Title',
     image: '/images/game-gta6.jpg',
     isCutout: false,
-    bg: '#0B5CFF',
+    isLight: false,
+    shader: ['#04134A', '#0B5CFF', '#1E3A8A', '#38BDF8'],
+    fallbackBg: 'linear-gradient(125deg, #04134A 0%, #0B5CFF 62%, #38BDF8 100%)',
     ink: '#FFFFFF',
-    mutedInk: 'rgba(255,255,255,0.82)',
-    btnBg: '#0A0A0A',
-    btnFg: '#FFFFFF',
-    stampBorder: 'rgba(255,255,255,0.75)',
-    shadowColor: 'rgba(0,18,66,0.45)',
+    serifAccent: '#FFE01B',
+    mutedInk: 'rgba(255,255,255,0.80)',
+    border: 'rgba(255,255,255,0.18)',
+    glassBg: 'rgba(255,255,255,0.12)',
+    btnBg: '#FFFFFF',
+    btnFg: '#0A0A0A',
+    btnHoverBg: '#FFE01B',
+    shadowColor: 'rgba(0,12,48,0.52)',
   },
   {
     id: 'mk1',
     index: '03 / 04',
-    title: 'FIGHT IT',
-    kicker: 'MORTAL KOMBAT 1',
-    category: '1v1 Versus',
+    kicker: 'MORTAL KOMBAT 1 · 1V1 VERSUS',
+    stageLabel: 'PARTY HIT · 2 PADS',
+    category: 'Fighting Arena',
     image: '/images/game-mk1.jpg',
     isCutout: false,
-    bg: '#FF3B5C',
-    ink: '#0A0A0A',
-    mutedInk: 'rgba(10,10,10,0.75)',
-    btnBg: '#0A0A0A',
-    btnFg: '#FFFFFF',
-    stampBorder: 'rgba(10,10,10,0.72)',
-    shadowColor: 'rgba(70,0,15,0.34)',
+    isLight: false,
+    shader: ['#1E050E', '#9F1239', '#E11D48', '#FB923C'],
+    fallbackBg: 'linear-gradient(125deg, #1E050E 0%, #BE123C 62%, #FB923C 100%)',
+    ink: '#FFFFFF',
+    serifAccent: '#FFE01B',
+    mutedInk: 'rgba(255,255,255,0.80)',
+    border: 'rgba(255,255,255,0.18)',
+    glassBg: 'rgba(255,255,255,0.12)',
+    btnBg: '#FFFFFF',
+    btnFg: '#0A0A0A',
+    btnHoverBg: '#FFE01B',
+    shadowColor: 'rgba(42,0,14,0.55)',
   },
   {
     id: 'fifa',
     index: '04 / 04',
-    title: 'SCORE IT',
-    kicker: 'FIFA / EA FC 25',
-    category: '4-Player Co-op',
+    kicker: 'FIFA / EA FC 25 · COUCH CO-OP',
+    stageLabel: 'UP TO 4 PLAYERS',
+    category: 'Sports Night',
     image: '/images/game-fc25.jpg',
     isCutout: false,
-    bg: '#00C96D',
-    ink: '#0A0A0A',
-    mutedInk: 'rgba(10,10,10,0.75)',
-    btnBg: '#0A0A0A',
-    btnFg: '#00C96D',
-    stampBorder: 'rgba(10,10,10,0.72)',
-    shadowColor: 'rgba(0,55,28,0.3)',
+    isLight: false,
+    shader: ['#02241A', '#047857', '#10B981', '#D9F99D'],
+    fallbackBg: 'linear-gradient(125deg, #02241A 0%, #059669 65%, #6EE7B7 100%)',
+    ink: '#FFFFFF',
+    serifAccent: '#D9F99D',
+    mutedInk: 'rgba(255,255,255,0.82)',
+    border: 'rgba(255,255,255,0.20)',
+    glassBg: 'rgba(255,255,255,0.12)',
+    btnBg: '#FFFFFF',
+    btnFg: '#0A0A0A',
+    btnHoverBg: '#D9F99D',
+    shadowColor: 'rgba(0,30,18,0.52)',
   },
 ];
 
@@ -81,7 +108,11 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
   const velRef = useRef(0);
   const rafRef = useRef(null);
 
-  const slide = POSTER_SLIDES[slideIdx];
+  const slide = HERO_SLIDES[slideIdx];
+  const activeUnits = units.filter((u) => u.status === 'active');
+  const freeNowCount = activeUnits.filter(
+    (u) => getUnitLiveStatus(u, nowMs, slots, settings.turnaroundMinutes).state === 'available'
+  ).length;
 
   useEffect(() => {
     const tick = () => {
@@ -90,7 +121,6 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
           setTiltY((prev) => prev + velRef.current);
           velRef.current *= 0.93;
         } else {
-          // Gentle spring back toward center studio angle
           setTiltY((prev) => prev * 0.94);
         }
         setTiltX((prev) => prev * 0.92);
@@ -128,200 +158,291 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
   }
 
   function nextSlide() {
-    setSlideIdx((i) => (i + 1) % POSTER_SLIDES.length);
+    setSlideIdx((i) => (i + 1) % HERO_SLIDES.length);
     setTiltY(0);
     setTiltX(0);
   }
 
   function prevSlide() {
-    setSlideIdx((i) => (i - 1 + POSTER_SLIDES.length) % POSTER_SLIDES.length);
+    setSlideIdx((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
     setTiltY(0);
     setTiltX(0);
   }
 
   const displayUnits = units.slice(0, 2);
+  const phoneHref = `tel:${String(settings.supportPhone || '+919486452727').replace(/\s+/g, '')}`;
 
   return (
     <div className="space-y-4">
-      {/* Bold PULP-inspired interactive poster card with REAL photography & PS5 cutout */}
+      {/* Live WebGL Shader Editorial Hero Frame */}
       <div
-        style={{ backgroundColor: slide.bg, color: slide.ink }}
-        className="relative overflow-hidden rounded-[28px] p-5 transition-colors duration-500 ease-out sm:rounded-[34px] sm:p-8 lg:p-10"
+        style={{
+          background: slide.fallbackBg,
+          color: slide.ink,
+          borderColor: slide.border,
+        }}
+        className="relative isolate overflow-hidden rounded-[28px] border shadow-[0_30px_80px_-38px_rgba(11,36,102,0.28)] transition-colors duration-500 ease-out sm:rounded-[34px]"
       >
-        {/* Top metadata bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="font-poster text-base tracking-[0.04em] sm:text-lg">
-              PS5RENTAL.EXPRESS
-            </span>
-            <span
-              style={{ borderColor: slide.ink }}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 text-[11px] font-bold"
-              aria-hidden="true"
-            >
-              :)
-            </span>
-          </div>
+        {/* Real-time GLSL liquid-silk shader background */}
+        <LiveHeroShader colors={slide.shader} isLight={slide.isLight} />
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={prevSlide}
-              style={{ borderColor: slide.stampBorder }}
-              className="flex h-8 w-8 items-center justify-center rounded-full border transition hover:scale-105"
-              aria-label="Previous showcase"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-            </button>
-            <span className="font-mono text-xs font-bold tracking-wider">{slide.index}</span>
-            <button
-              type="button"
-              onClick={nextSlide}
-              style={{ borderColor: slide.stampBorder }}
-              className="flex h-8 w-8 items-center justify-center rounded-full border transition hover:scale-105"
-              aria-label="Next showcase"
-            >
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
+        {/* Subtle directional scrim to lock text legibility */}
+        <div
+          aria-hidden="true"
+          style={{
+            background: slide.isLight
+              ? 'linear-gradient(96deg, rgba(250,251,255,0.82) 0%, rgba(248,250,255,0.44) 48%, rgba(248,250,255,0.08) 100%)'
+              : 'linear-gradient(96deg, rgba(4,8,24,0.52) 0%, rgba(4,8,24,0.20) 52%, rgba(4,8,24,0.04) 100%)',
+          }}
+          className="pointer-events-none absolute inset-0 z-0 transition-all duration-500"
+        />
 
-        {/* 3-Column Hero Stage */}
-        <div className="mt-6 grid items-center gap-6 lg:mt-3 lg:grid-cols-12">
-          {/* Left: Spin Button + Chunky Poster Title */}
-          <div className="flex flex-col items-start gap-4 lg:col-span-4">
-            <button
-              type="button"
-              onClick={triggerSpinBurst}
-              style={{ backgroundColor: slide.btnBg, color: slide.btnFg }}
-              className="group flex h-20 w-20 items-center justify-center rounded-full shadow-[0_14px_30px_-10px_rgba(0,0,0,0.4)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-24 sm:w-24"
-              aria-label="Spin hero showcase 360 degrees"
+        <div className="relative z-10 flex flex-col justify-between p-5 sm:p-8 lg:min-h-[530px] lg:p-11">
+          {/* Top Bar: Live Status Pill + Slide Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              style={{
+                backgroundColor: slide.glassBg,
+                borderColor: slide.border,
+              }}
+              className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md sm:text-[11px]"
             >
-              <RotateCw
-                className="h-9 w-9 transition-transform duration-500 group-hover:rotate-180 sm:h-10 sm:w-10"
-                strokeWidth={2.4}
+              <span
+                className={`relative h-2 w-2 shrink-0 rounded-full live-pulse ${
+                  freeNowCount > 0 ? 'bg-[#059669] text-[#059669]' : 'bg-[#E11D48] text-[#E11D48]'
+                }`}
               />
-            </button>
+              <span>
+                {activeUnits.length > 0
+                  ? `${freeNowCount}/${activeUnits.length} Ready Now`
+                  : 'Live Fleet'}
+              </span>
+              <span className="opacity-35">·</span>
+              <span className="opacity-80">{slide.kicker}</span>
+            </div>
 
-            <div>
-              <div className="font-poster text-5xl leading-[0.9] tracking-[0.01em] sm:text-6xl lg:text-[72px]">
-                {slide.title}
-              </div>
-              <div
-                style={{ color: slide.mutedInk }}
-                className="mt-2.5 flex items-center gap-2 text-xs font-semibold sm:text-sm"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prevSlide}
+                style={{ borderColor: slide.border, backgroundColor: slide.glassBg }}
+                className="flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition hover:scale-105"
+                aria-label="Previous showcase"
               >
-                <MoveHorizontal className="h-4 w-4 shrink-0" />
-                <span>Drag to rotate · {formatINR(settings.pricePerDay)}/day flat</span>
+                <ArrowLeft className="h-3.5 w-3.5" />
+              </button>
+              <span className="min-w-[46px] text-center font-mono text-[11px] font-bold tracking-wider">
+                {slide.index}
+              </span>
+              <button
+                type="button"
+                onClick={nextSlide}
+                style={{ borderColor: slide.border, backgroundColor: slide.glassBg }}
+                className="flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition hover:scale-105"
+                aria-label="Next showcase"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Main Editorial Split */}
+          <div className="mt-7 grid items-center gap-8 lg:mt-4 lg:grid-cols-12 lg:gap-6">
+            {/* Left: Monumental Premium Typography */}
+            <div className="min-w-0 lg:col-span-7">
+              <h1 className="font-display text-[clamp(2.85rem,6vw,5.4rem)] font-extrabold leading-[0.94] tracking-[-0.045em]">
+                <span className="block">No. 1 PS5</span>
+                <span className="mt-0.5 block">
+                  Rental{' '}
+                  <span
+                    style={{ color: slide.serifAccent }}
+                    className="font-serif text-[1.14em] font-normal italic leading-[0.9] tracking-[-0.02em] transition-colors duration-500"
+                  >
+                    in Trichy.
+                  </span>
+                </span>
+              </h1>
+
+              <p
+                style={{ color: slide.mutedInk }}
+                className="mt-5 max-w-[500px] text-[14px] leading-relaxed sm:text-[15.5px]"
+              >
+                {settings.tagline || 'Next Gen Gaming. Premium Experience.'} PlayStation 5 Disc
+                Edition delivered in 25–60 min across Trichy &amp; Tamil Nadu —{' '}
+                <strong style={{ color: slide.ink }} className="font-semibold">
+                  {formatINR(settings.pricePerDay)}/day flat
+                </strong>{' '}
+                with 2 DualSense controllers and GTA 6, Spider-Man 2, RDR 2 &amp; FIFA pre-loaded.
+              </p>
+
+              {/* CTA Cluster */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={onBookNow}
+                  style={{ backgroundColor: slide.btnBg, color: slide.btnFg }}
+                  className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs font-bold shadow-[0_14px_30px_-14px_rgba(0,0,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 sm:text-sm"
+                >
+                  <span>Book PS5 — {formatINR(settings.pricePerDay)}/day</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+
+                <a
+                  href="#live"
+                  style={{
+                    borderColor: slide.border,
+                    backgroundColor: slide.glassBg,
+                    color: slide.ink,
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full border px-5 py-3.5 text-xs font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:text-sm"
+                >
+                  Check Live Slots
+                </a>
+
+                <a
+                  href={phoneHref}
+                  style={{ color: slide.mutedInk }}
+                  className="inline-flex items-center gap-1.5 px-2 py-2 font-mono text-xs font-semibold transition-opacity hover:opacity-100"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>{settings.supportPhone || '+91 94864 52727'}</span>
+                </a>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onBookNow}
-              style={{ backgroundColor: slide.btnBg, color: '#FFFFFF' }}
-              className="mt-1 inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider shadow-lg transition hover:scale-[1.03] sm:text-sm"
-            >
-              <span>Book PS5 — {formatINR(settings.pricePerDay)}/day</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+            {/* Right: Interactive 360° Real PS5 Cutout / Game Art floating over shader */}
+            <div className="stage-3d relative flex h-[255px] min-w-0 select-none items-center justify-center sm:h-[320px] lg:col-span-5 lg:h-[345px]">
+              {/* Rotating dashed 360° stamp */}
+              <div className="pointer-events-none absolute top-0 right-1 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
+                <div
+                  style={{ borderColor: slide.border }}
+                  className="stamp-spin absolute inset-0 rounded-full border-[1.5px] border-dashed"
+                />
+                <span className="font-mono text-[11px] font-bold sm:text-xs">360°</span>
+              </div>
 
-          {/* Center: Real PS5 Transparent Cutout / Official Game Key Art */}
-          <div className="stage-3d relative flex h-[260px] select-none items-center justify-center sm:h-[320px] lg:col-span-5">
-            <div
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              className={`relative flex h-full w-full items-center justify-center touch-none ${
-                isDragging ? 'cursor-grabbing' : 'cursor-grab'
-              }`}
-            >
-              {slide.isCutout ? (
-                <>
-                  {/* Real grounded shadow underneath floating PS5 */}
+              <div
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                className={`relative flex h-full w-full items-center justify-center touch-none ${
+                  isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                }`}
+              >
+                {slide.isCutout ? (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor: slide.shadowColor,
+                        transform: `translateX(${tiltY * 0.6}px) translateY(112px) scaleX(${
+                          1 - Math.abs(tiltY) * 0.005
+                        })`,
+                      }}
+                      className="pointer-events-none absolute h-9 w-64 rounded-full blur-xl"
+                    />
+                    <img
+                      src={slide.image}
+                      alt="PlayStation 5 Disc Edition Console and DualSense Controller"
+                      draggable={false}
+                      style={{
+                        transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY + spinKick}deg)`,
+                        transition: isDragging
+                          ? 'none'
+                          : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      }}
+                      className="relative h-[235px] w-auto max-w-full object-contain drop-shadow-[0_30px_36px_rgba(10,20,50,0.28)] sm:h-[305px]"
+                    />
+                  </>
+                ) : (
                   <div
-                    aria-hidden="true"
                     style={{
-                      backgroundColor: slide.shadowColor,
-                      transform: `translateX(${tiltY * 0.6}px) translateY(112px) scaleX(${1 - Math.abs(tiltY) * 0.005})`,
-                    }}
-                    className="pointer-events-none absolute h-9 w-64 rounded-full blur-lg"
-                  />
-                  <img
-                    src={slide.image}
-                    alt="PlayStation 5 Disc Edition Console and DualSense Controller"
-                    draggable={false}
-                    style={{
-                      transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY + spinKick}deg)`,
+                      transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${
+                        tiltY + spinKick
+                      }deg) rotateZ(-2deg)`,
                       transition: isDragging
                         ? 'none'
                         : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      boxShadow: `0 32px 58px -18px ${slide.shadowColor}`,
                     }}
-                    className="relative h-[240px] w-auto max-w-full object-contain drop-shadow-[0_26px_30px_rgba(0,0,0,0.28)] sm:h-[300px]"
-                  />
-                </>
-              ) : (
-                <div
-                  style={{
-                    transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY + spinKick}deg) rotateZ(-2deg)`,
-                    transition: isDragging
-                      ? 'none'
-                      : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    boxShadow: `0 32px 54px -18px ${slide.shadowColor}`,
-                  }}
-                  className="relative w-full max-w-[440px] overflow-hidden rounded-[22px] border-4 border-white/95 bg-black"
-                >
-                  <img
-                    src={slide.image}
-                    alt={slide.kicker}
-                    draggable={false}
-                    className="aspect-[16/9] w-full object-cover object-top"
-                  />
-                </div>
-              )}
+                    className="relative w-full max-w-[440px] overflow-hidden rounded-[22px] border-[3px] border-white/90 bg-black"
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.kicker}
+                      draggable={false}
+                      className="aspect-[16/9] w-full object-cover object-top"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Compact spin trigger button */}
+              <button
+                type="button"
+                onClick={triggerSpinBurst}
+                style={{
+                  backgroundColor: slide.glassBg,
+                  borderColor: slide.border,
+                  color: slide.ink,
+                }}
+                className="group absolute bottom-1 left-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition hover:scale-105"
+                aria-label="Spin hero showcase 360 degrees"
+              >
+                <RotateCw className="h-3 w-3 transition-transform duration-500 group-hover:rotate-180" />
+                <span>Spin</span>
+              </button>
             </div>
           </div>
 
-          {/* Right: Rotating dashed 360° stamp + slide switcher */}
-          <div className="flex flex-row items-center justify-between gap-4 lg:col-span-3 lg:flex-col lg:items-end lg:justify-between lg:self-stretch lg:py-4">
-            <div className="relative flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
-              <div
-                style={{ borderColor: slide.stampBorder }}
-                className="stamp-spin absolute inset-0 rounded-full border-2 border-dashed"
-              />
-              <span className="font-mono text-base font-bold sm:text-lg">360°</span>
+          {/* Bottom Editorial Spec & Switcher Row */}
+          <div
+            style={{ borderColor: slide.border }}
+            className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t pt-4 lg:mt-4"
+          >
+            <div
+              style={{ color: slide.mutedInk }}
+              className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] sm:text-[11px]"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MoveHorizontal className="h-3.5 w-3.5" />
+                Drag to rotate
+              </span>
+              <span className="opacity-35">·</span>
+              <span>{slide.stageLabel}</span>
+              <span className="hidden opacity-35 sm:inline">·</span>
+              <span className="hidden sm:inline">Real-Time Slot Lock</span>
+              <span className="hidden opacity-35 md:inline">·</span>
+              <span className="hidden md:inline">No Hidden Fee</span>
             </div>
 
-            <div className="text-right">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-widest opacity-75">
-                {slide.kicker}
-              </div>
-              <div className="mt-0.5 font-display text-sm font-bold">{slide.category}</div>
-              <div className="mt-2.5 flex items-center justify-end gap-1.5">
-                {POSTER_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    aria-label={`Show slide ${idx + 1}`}
-                    style={{
-                      backgroundColor: slideIdx === idx ? slide.ink : 'transparent',
-                      borderColor: slide.ink,
-                    }}
-                    className={`h-2.5 rounded-full border transition-all ${
-                      slideIdx === idx ? 'w-6' : 'w-2.5 opacity-60 hover:opacity-100'
-                    }`}
-                  />
-                ))}
-              </div>
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setSlideIdx(idx);
+                    setTiltY(0);
+                    setTiltX(0);
+                  }}
+                  aria-label={`Show slide ${idx + 1}: ${s.category}`}
+                  style={{
+                    backgroundColor: slideIdx === idx ? slide.ink : 'transparent',
+                    borderColor: slide.ink,
+                  }}
+                  className={`h-2 rounded-full border transition-all duration-300 ${
+                    slideIdx === idx ? 'w-7' : 'w-2 opacity-45 hover:opacity-90'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Live 2-Console Strip right underneath poster */}
+      {/* Live 2-Console Strip right underneath Hero */}
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {displayUnits.map((unit) => {
           const live = getUnitLiveStatus(unit, nowMs, slots, settings.turnaroundMinutes);
@@ -371,7 +492,7 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
                     {isFree
                       ? live.nextSlot
                         ? `Ready now · next booking ${formatCompactDateTime(live.nextSlot.startMs)}`
-                        : 'Ready for 30–60 min Trichy delivery'
+                        : 'Ready for 25–60 min Trichy delivery'
                       : isMaint
                       ? 'Offline for inspection'
                       : `Booked until ${formatCompactDateTime(live.freeAt)}`}
