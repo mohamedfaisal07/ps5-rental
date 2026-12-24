@@ -103,6 +103,7 @@ export default function App() {
   });
   const [trackOpen, setTrackOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [showFloatingWa, setShowFloatingWa] = useState(false);
 
   const showToast = useCallback((text, tone = 'info') => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -157,6 +158,13 @@ export default function App() {
   useEffect(() => {
     const id = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowFloatingWa(window.scrollY > 160);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -689,7 +697,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp CTA */}
+      {/* Floating WhatsApp CTA — stays hidden over the hero for an unobstructed first screen */}
       <a
         href={buildWhatsappUrl(
           state.settings.whatsappNumber,
@@ -698,7 +706,12 @@ export default function App() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-3 text-xs font-bold text-white shadow-[0_14px_28px_-10px_rgba(10,10,10,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#059669] sm:right-6 sm:bottom-6 sm:text-[13px]"
+        tabIndex={showFloatingWa ? 0 : -1}
+        className={`fixed right-4 bottom-4 z-30 inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-3.5 py-3 text-xs font-bold text-white shadow-[0_14px_28px_-10px_rgba(10,10,10,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#059669] sm:right-6 sm:bottom-6 sm:px-4 sm:text-[13px] ${
+          showFloatingWa
+            ? 'pointer-events-auto translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-3 opacity-0'
+        }`}
       >
         <MessageCircle className="h-4 w-4" />
         <span className="hidden lg:inline">WhatsApp</span>
