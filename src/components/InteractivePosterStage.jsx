@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { LiveHeroShader } from './LiveHeroShader';
 import { formatCompactDateTime, formatCountdown, formatINR, getUnitLiveStatus } from '../lib/time';
+
+const Ps5Console3D = lazy(() => import('./Ps5Console3D'));
 
 const HERO_SLIDES = [
   {
@@ -101,6 +103,7 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
   const [tiltY, setTiltY] = useState(0);
   const [tiltX, setTiltX] = useState(0);
   const [spinKick, setSpinKick] = useState(0);
+  const [spinCount, setSpinCount] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   const draggingRef = useRef(false);
@@ -154,7 +157,11 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
   }
 
   function triggerSpinBurst() {
-    setSpinKick((k) => k + 360);
+    if (slide.isCutout) {
+      setSpinCount((c) => c + 1);
+    } else {
+      setSpinKick((k) => k + 360);
+    }
   }
 
   function nextSlide() {
@@ -310,52 +317,44 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
               </div>
             </div>
 
-            {/* Right: Interactive 360° Real PS5 Cutout / Game Art floating over shader */}
-            <div className="stage-3d relative flex h-[255px] min-w-0 select-none items-center justify-center sm:h-[320px] lg:col-span-5 lg:h-[345px]">
-              {/* Rotating dashed 360° stamp */}
-              <div className="pointer-events-none absolute top-0 right-1 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20">
-                <div
-                  style={{ borderColor: slide.border }}
-                  className="stamp-spin absolute inset-0 rounded-full border-[1.5px] border-dashed"
-                />
-                <span className="font-mono text-[11px] font-bold sm:text-xs">360°</span>
-              </div>
+            {/* Right: Spinning True-3D PS5 Console / Game Key Art floating over shader */}
+            <div className="stage-3d relative flex h-[310px] min-w-0 select-none items-center justify-center sm:h-[365px] lg:col-span-5 lg:h-[390px]">
+              {/* Rotating dashed 360° stamp (shown cleanly on the 3D console slide only) */}
+              {slide.isCutout && (
+                <div className="pointer-events-none absolute top-1 right-1 z-10 flex h-16 w-16 items-center justify-center sm:h-[72px] sm:w-[72px]">
+                  <div
+                    style={{ borderColor: slide.border }}
+                    className="stamp-spin absolute inset-0 rounded-full border-[1.5px] border-dashed"
+                  />
+                  <span className="font-mono text-[10px] font-bold sm:text-[11px]">3D 360°</span>
+                </div>
+              )}
 
-              <div
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerCancel={handlePointerUp}
-                className={`relative flex h-full w-full items-center justify-center touch-none ${
-                  isDragging ? 'cursor-grabbing' : 'cursor-grab'
-                }`}
-              >
-                {slide.isCutout ? (
-                  <>
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        backgroundColor: slide.shadowColor,
-                        transform: `translateX(${tiltY * 0.6}px) translateY(112px) scaleX(${
-                          1 - Math.abs(tiltY) * 0.005
-                        })`,
-                      }}
-                      className="pointer-events-none absolute h-9 w-64 rounded-full blur-xl"
-                    />
-                    <img
-                      src={slide.image}
-                      alt="PlayStation 5 Disc Edition Console and DualSense Controller"
-                      draggable={false}
-                      style={{
-                        transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${tiltY + spinKick}deg)`,
-                        transition: isDragging
-                          ? 'none'
-                          : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      }}
-                      className="relative h-[235px] w-auto max-w-full object-contain drop-shadow-[0_30px_36px_rgba(10,20,50,0.28)] sm:h-[305px]"
-                    />
-                  </>
-                ) : (
+              {slide.isCutout ? (
+                <div className="relative flex h-full w-full items-center justify-center">
+                  <Suspense
+                    fallback={
+                      <img
+                        src={slide.image}
+                        alt="PlayStation 5 Disc Edition Console"
+                        draggable={false}
+                        className="h-[250px] w-auto max-w-full object-contain drop-shadow-[0_30px_36px_rgba(10,20,50,0.28)] sm:h-[320px]"
+                      />
+                    }
+                  >
+                    <Ps5Console3D spinTrigger={spinCount} isLight={slide.isLight} />
+                  </Suspense>
+                </div>
+              ) : (
+                <div
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  className={`relative flex h-full w-full items-center justify-center touch-none ${
+                    isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                  }`}
+                >
                   <div
                     style={{
                       transform: `perspective(1100px) rotateX(${tiltX}deg) rotateY(${
@@ -375,8 +374,8 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
                       className="aspect-[16/9] w-full object-cover object-top"
                     />
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Compact spin trigger button */}
               <button
@@ -387,11 +386,11 @@ export function InteractivePosterStage({ units, slots, nowMs, settings, onBookNo
                   borderColor: slide.border,
                   color: slide.ink,
                 }}
-                className="group absolute bottom-1 left-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition hover:scale-105"
-                aria-label="Spin hero showcase 360 degrees"
+                className="group absolute bottom-1 left-1 z-10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition hover:scale-105"
+                aria-label="Spin 3D PS5 console faster"
               >
                 <RotateCw className="h-3 w-3 transition-transform duration-500 group-hover:rotate-180" />
-                <span>Spin</span>
+                <span>{slide.isCutout ? 'Spin 3D' : 'Spin'}</span>
               </button>
             </div>
           </div>
